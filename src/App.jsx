@@ -4,6 +4,8 @@ import './App.css'
 
 export default function App() {
   const [language, setLanguage] = useState('de')
+  const [selectedCategory, setSelectedCategory] = useState(null)
+  const [showContactForm, setShowContactForm] = useState(false)
 
   const texts = {
     de: {
@@ -24,15 +26,19 @@ export default function App() {
         title: 'Unsere Leistungen',
         planning: {
           title: 'Planung',
-          description: 'Professionelle Gartenplanung nach Ihren Wünschen'
+          description: 'Skizzenhafte Lösungsvorschläge, 3D-Visualisierung, Ausführungsplanung, Detail- und Werkzeichnungen, Bepflanzungspläne'
         },
         consulting: {
-          title: 'Begleitung',
-          description: 'Kompetente Beratung während der gesamten Projektlaufzeit'
+          title: 'Begleitung', 
+          description: 'Entwicklung eines Pflegekonzeptes, Gehölz- und Baumpflege, Rasenpflege, Heckenschnitt, Formschnitt an Gehölzen, Beetpflege, Bodenarbeiten'
         },
         execution: {
           title: 'Ausführung',
-          description: 'Fachgerechte Umsetzung Ihrer Gartenträume'
+          description: 'Treppen, Mauern, Terrassen, Plätze, Wege, Carports, Zäune, Pergolen, Schwimmteiche, Entwässerungseinrichtungen, Zisternen, Beregnungsanlagen, Neuanpflanzungen, Rasenneuanlage'
+        },
+        excavation: {
+          title: 'Aushub',
+          description: 'Professionelle Erdarbeiten, Bodenaushub und Geländemodellierung für Ihr Projekt'
         }
       },
       projects: {
@@ -41,14 +47,23 @@ export default function App() {
       },
       about: {
         title: 'Über uns',
-        description: 'Mit jahrelanger Erfahrung im Garten- und Landschaftsbau verwirklichen wir Ihre Visionen von einem perfekten Außenbereich. Von der ersten Planung bis zur finalen Umsetzung begleiten wir Sie professionell.'
+        description: 'Als erfahrenes Unternehmen im Garten- und Landschaftsbau verstehen wir uns als Ihr Partner für außergewöhnliche Außenräume. Unser Team verbindet handwerkliche Tradition mit innovativen Lösungen und nachhaltigen Ansätzen. Wir schaffen nicht nur Gärten, sondern Lebensräume, die Ihre Persönlichkeit widerspiegeln und sich harmonisch in die natürliche Umgebung einfügen. Jedes Projekt ist für uns eine neue Herausforderung, bei der wir unsere Leidenschaft für Natur und Design mit höchster Qualität und Zuverlässigkeit verbinden. Von der ersten Idee bis zur langfristigen Pflege stehen wir Ihnen mit unserem Fachwissen zur Seite.'
       },
       contact: {
         title: 'Kontakt',
         subtitle: 'Lassen Sie uns Ihr nächstes Projekt besprechen',
         phone: 'Telefon',
         email: 'E-Mail',
-        address: 'Adresse'
+        address: 'Adresse',
+        form: {
+          title: 'Projekt anfragen',
+          name: 'Name',
+          email: 'E-Mail',
+          phone: 'Telefon',
+          project: 'Projektbeschreibung',
+          send: 'Anfrage senden',
+          close: 'Schließen'
+        }
       }
     },
     en: {
@@ -69,15 +84,19 @@ export default function App() {
         title: 'Our Services',
         planning: {
           title: 'Planning',
-          description: 'Professional garden planning according to your wishes'
+          description: 'Sketch-like solution proposals, 3D visualization, execution planning, detail and working drawings, planting plans'
         },
         consulting: {
           title: 'Consulting',
-          description: 'Competent advice throughout the entire project duration'
+          description: 'Development of a care concept, tree and shrub care, lawn care, hedge trimming, topiary work on woody plants, bed care, soil work'
         },
         execution: {
           title: 'Execution',
-          description: 'Professional implementation of your garden dreams'
+          description: 'Stairs, walls, terraces, squares, paths, carports, fences, pergolas, swimming ponds, drainage facilities, cisterns, irrigation systems, new plantings, new lawn installation'
+        },
+        excavation: {
+          title: 'Excavation',
+          description: 'Professional earthwork, soil excavation and terrain modeling for your project'
         }
       },
       projects: {
@@ -86,50 +105,73 @@ export default function App() {
       },
       about: {
         title: 'About Us',
-        description: 'With years of experience in garden and landscape construction, we realize your visions of a perfect outdoor area. From initial planning to final implementation, we accompany you professionally.'
+        description: 'As an experienced company in garden and landscape construction, we see ourselves as your partner for exceptional outdoor spaces. Our team combines traditional craftsmanship with innovative solutions and sustainable approaches. We don\'t just create gardens, but living spaces that reflect your personality and blend harmoniously into the natural environment. Every project is a new challenge for us, where we combine our passion for nature and design with the highest quality and reliability. From the first idea to long-term care, we support you with our expertise.'
       },
       contact: {
         title: 'Contact',
         subtitle: 'Let us discuss your next project',
         phone: 'Phone',
         email: 'Email',
-        address: 'Address'
+        address: 'Address',
+        form: {
+          title: 'Request Project',
+          name: 'Name',
+          email: 'Email',
+          phone: 'Phone',
+          project: 'Project Description',
+          send: 'Send Request',
+          close: 'Close'
+        }
       }
     }
   }
 
   const t = texts[language]
 
-  const projects = [
+  const projectCategories = [
     {
-      id: 1,
+      id: 'terrassen',
+      title: language === 'de' ? 'Moderne Terrassengestaltung' : 'Modern Terrace Design',
       image: '/attached_assets/20210306_123121_1753981487974.jpg',
-      title: language === 'de' ? 'Moderne Terrassengestaltung' : 'Modern Terrace Design'
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500',
+        'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=500',
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500',
+        'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=500'
+      ]
     },
     {
-      id: 2,
+      id: 'rasen',
+      title: language === 'de' ? 'Perfekter Rasen' : 'Perfect Lawn',
       image: '/attached_assets/20210510_171400_1753981487975.jpg',
-      title: language === 'de' ? 'Perfekter Rasen' : 'Perfect Lawn'
+      images: [
+        'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500',
+        'https://images.unsplash.com/photo-1574296310687-c6d5b3b5c2c9?w=500',
+        'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=500',
+        'https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=500'
+      ]
     },
     {
-      id: 3,
+      id: 'naturstein',
+      title: language === 'de' ? 'Naturstein Details' : 'Natural Stone Details',
       image: '/attached_assets/20210712_115521_1753981487976.jpg',
-      title: language === 'de' ? 'Naturstein Details' : 'Natural Stone Details'
+      images: [
+        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=500',
+        'https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=500',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500',
+        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=500'
+      ]
     },
     {
-      id: 4,
-      image: '/attached_assets/20220617_154904_1753981487978.jpg',
-      title: language === 'de' ? 'Garten mit Hecke' : 'Garden with Hedge'
-    },
-    {
-      id: 5,
-      image: '/attached_assets/20230706_194116_1753981487979.jpg',
-      title: language === 'de' ? 'Moderne Gartenarchitektur' : 'Modern Garden Architecture'
-    },
-    {
-      id: 6,
-      image: '/attached_assets/20250707_164405_1753981487980.jpg',
-      title: language === 'de' ? 'Rasenfläche Anlage' : 'Lawn Installation'
+      id: 'poolbau',
+      title: language === 'de' ? 'Poolbau' : 'Pool Construction',
+      image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500',
+      images: [
+        'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500',
+        'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500',
+        'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500',
+        'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=500'
+      ]
     }
   ]
 
@@ -139,7 +181,7 @@ export default function App() {
       <header className="header">
         <div className="container">
           <div className="logo">
-            <h2>🌿 Garten & Landschaft</h2>
+            <img src="/attached_assets/logo_1753982524080.jpg" alt="Logo" />
           </div>
           <nav className="nav">
             <a href="#home">{t.nav.home}</a>
@@ -171,7 +213,7 @@ export default function App() {
           <h1>{t.hero.title}</h1>
           <h2>{t.hero.subtitle}</h2>
           <p>{t.hero.description}</p>
-          <button className="cta-button">{t.hero.cta}</button>
+          <button className="cta-button" onClick={() => setShowContactForm(true)}>{t.hero.cta}</button>
         </div>
         <div className="hero-image">
           <img src="/attached_assets/20230706_194116_1753981487979.jpg" alt="Garden project" />
@@ -198,6 +240,11 @@ export default function App() {
               <h3>{t.services.execution.title}</h3>
               <p>{t.services.execution.description}</p>
             </div>
+            <div className="service-card">
+              <div className="service-icon">⛏️</div>
+              <h3>{t.services.excavation.title}</h3>
+              <p>{t.services.excavation.description}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -208,11 +255,12 @@ export default function App() {
           <h2>{t.projects.title}</h2>
           <p className="projects-subtitle">{t.projects.subtitle}</p>
           <div className="projects-grid">
-            {projects.map(project => (
-              <div key={project.id} className="project-card">
-                <img src={project.image} alt={project.title} />
+            {projectCategories.map(category => (
+              <div key={category.id} className="project-card" onClick={() => setSelectedCategory(category)}>
+                <img src={category.image} alt={category.title} />
                 <div className="project-overlay">
-                  <h3>{project.title}</h3>
+                  <h3>{category.title}</h3>
+                  <div className="folder-icon">📁</div>
                 </div>
               </div>
             ))}
@@ -251,6 +299,42 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Contact Form Modal */}
+      {showContactForm && (
+        <div className="modal-overlay" onClick={() => setShowContactForm(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>{t.contact.form.title}</h3>
+              <button className="close-button" onClick={() => setShowContactForm(false)}>×</button>
+            </div>
+            <form className="contact-form">
+              <input type="text" placeholder={t.contact.form.name} required />
+              <input type="email" placeholder={t.contact.form.email} required />
+              <input type="tel" placeholder={t.contact.form.phone} />
+              <textarea placeholder={t.contact.form.project} rows="5" required></textarea>
+              <button type="submit" className="submit-button">{t.contact.form.send}</button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Project Category Modal */}
+      {selectedCategory && (
+        <div className="modal-overlay" onClick={() => setSelectedCategory(null)}>
+          <div className="modal-content gallery-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>{selectedCategory.title}</h3>
+              <button className="close-button" onClick={() => setSelectedCategory(null)}>×</button>
+            </div>
+            <div className="gallery-grid">
+              {selectedCategory.images.map((image, index) => (
+                <img key={index} src={image} alt={`${selectedCategory.title} ${index + 1}`} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="footer">
