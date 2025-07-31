@@ -16,7 +16,7 @@ export default function App() {
         contact: 'Kontakt'
       },
       hero: {
-        title: 'Garten & Landschaft',
+        title: 'Garten & Landschaftsbau',
         subtitle: 'Professionelle Planung, Begleitung und Ausführung',
         description: 'Wir machen Plannung, Begleitung und Ausführung im Bereich Garten und Landschaft.',
         cta: 'Projekt anfragen'
@@ -215,7 +215,7 @@ export default function App() {
           <button className="cta-button" onClick={() => setShowContactForm(true)}>{t.hero.cta}</button>
         </div>
         <div className="hero-image">
-          <img src="/attached_assets/hero-new.jpg" alt="Modern garden landscape with pergola and water feature" />
+          <img src="/attached_assets/20230706_194116_1753981487979.jpg" alt="Garden project" />
         </div>
       </section>
 
