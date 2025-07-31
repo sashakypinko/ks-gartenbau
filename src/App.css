@@ -146,50 +146,86 @@ body {
 /* Services Section */
 .services {
   padding: 5rem 0;
-  background: white;
+  background: #f8f9fa;
 }
 
 .services h2 {
   text-align: center;
   font-size: 2.5rem;
   color: #2d5016;
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .service-card {
   text-align: center;
   padding: 2rem;
-  border-radius: 12px;
-  background: #f8fdf4;
-  transition: transform 0.3s;
-  border: 1px solid #e0e8e0;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(45, 80, 22, 0.1);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.service-icon-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+}
+
+.progress-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #7cb342 0deg, #7cb342 270deg, #e8f5e8 270deg, #e8f5e8 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.progress-circle::before {
+  content: '';
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  background: white;
+  border-radius: 50%;
 }
 
 .service-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  color: #2d5016;
+  z-index: 1;
+  position: relative;
 }
 
 .service-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   color: #2d5016;
   margin-bottom: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .service-card p {
   color: #666;
   line-height: 1.6;
+  font-size: 0.95rem;
 }
 
 /* Projects Section */

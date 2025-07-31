@@ -226,26 +226,33 @@ export default function App() {
           <h2>{t.services.title}</h2>
           <div className="services-grid">
             <div className="service-card">
-              <div className="service-icon">📋</div>
+              <div className="service-icon-container">
+                <div className="progress-circle">
+                  <div className="service-icon">📋</div>
+                </div>
+              </div>
               <h3>{t.services.planning.title}</h3>
               <p>{t.services.planning.description}</p>
             </div>
             <div className="service-card">
-              <div className="service-icon">🤝</div>
-              <h3>{t.services.consulting.title}</h3>
-              <p>{t.services.consulting.description}</p>
-            </div>
-            <div className="service-card">
-              <div className="service-icon">🔨</div>
+              <div className="service-icon-container">
+                <div className="progress-circle">
+                  <div className="service-icon">🔨</div>
+                </div>
+              </div>
               <h3>{t.services.execution.title}</h3>
               <p>{t.services.execution.description}</p>
             </div>
             <div className="service-card">
-              <div className="service-icon">⛏️</div>
-              <h3>{t.services.excavation.title}</h3>
-              <p>{t.services.excavation.description}</p>
+              <div className="service-icon-container">
+                <div className="progress-circle">
+                  <div className="service-icon">🌿</div>
+                </div>
+              </div>
+              <h3>{t.services.consulting.title}</h3>
+              <p>{t.services.consulting.description}</p>
             </div>
-          </div>
+          </div></div>
         </div>
       </section>
 
