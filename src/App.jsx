@@ -221,6 +221,7 @@ export default function App() {
       </section>
 
       {/* Services Section */}
+
       <section id="services" className="services">
         <div className="container">
           <h2>{t.services.title}</h2>
@@ -252,11 +253,10 @@ export default function App() {
               <h3>{t.services.consulting.title}</h3>
               <p>{t.services.consulting.description}</p>
             </div>
-          </div></div>
+          </div>
         </div>
       </section>
 
-      {/* Projects Section */}
       <section id="projects" className="projects">
         <div className="container">
           <h2>{t.projects.title}</h2>
