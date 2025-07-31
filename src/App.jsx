@@ -308,7 +308,11 @@ export default function App() {
               <h3>{t.contact.form.title}</h3>
               <button className="close-button" onClick={() => setShowContactForm(false)}>×</button>
             </div>
-            <form className="contact-form">
+            <form className="contact-form" onSubmit={(e) => {
+              e.preventDefault();
+              alert(language === 'de' ? 'Vielen Dank für Ihre Anfrage! Wir werden uns bald bei Ihnen melden.' : 'Thank you for your request! We will contact you soon.');
+              setShowContactForm(false);
+            }}>
               <input type="text" placeholder={t.contact.form.name} required />
               <input type="email" placeholder={t.contact.form.email} required />
               <input type="tel" placeholder={t.contact.form.phone} />
