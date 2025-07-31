@@ -215,7 +215,7 @@ export default function App() {
           <button className="cta-button" onClick={() => setShowContactForm(true)}>{t.hero.cta}</button>
         </div>
         <div className="hero-image">
-          <img src="/attached_assets/20250707_164405_1753981487980.jpg" alt="Modern garden landscape with pergola and water feature" />
+          <img src="/attached_assets/hero-new.jpg" alt="Modern garden landscape with pergola and water feature" />
         </div>
       </section>
 
