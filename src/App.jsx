@@ -1,10 +1,30 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 export default function App() {
   const [language, setLanguage] = useState('de')
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [showContactForm, setShowContactForm] = useState(false)
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+
+  const heroImages = [
+    '/attached_assets/hero-new.jpg',
+    '/attached_assets/20230706_194116_1753981487979.jpg',
+    '/attached_assets/20220617_154904_1753981487978.jpg',
+    '/attached_assets/20210306_123121_1753981487974.jpg',
+    '/attached_assets/20210510_171400_1753981487975.jpg',
+    '/attached_assets/20210712_115521_1753981487976.jpg'
+  ]
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        prevIndex === heroImages.length - 1 ? 0 : prevIndex + 1
+      )
+    }, 4000) // Change image every 4 seconds
+
+    return () => clearInterval(interval)
+  }, [heroImages.length])
 
   const texts = {
     de: {
@@ -215,7 +235,25 @@ export default function App() {
           <button className="cta-button" onClick={() => setShowContactForm(true)}>{t.hero.cta}</button>
         </div>
         <div className="hero-image">
-          <img src="/attached_assets/20230706_194116_1753981487979.jpg" alt="Garden project" />
+          <div className="image-slider">
+            {heroImages.map((image, index) => (
+              <img 
+                key={index}
+                src={image} 
+                alt={`Garden project ${index + 1}`}
+                className={`slider-image ${index === currentImageIndex ? 'active' : ''}`}
+              />
+            ))}
+            <div className="slider-dots">
+              {heroImages.map((_, index) => (
+                <button
+                  key={index}
+                  className={`dot ${index === currentImageIndex ? 'active' : ''}`}
+                  onClick={() => setCurrentImageIndex(index)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
