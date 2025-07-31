@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import './App.css'
 
@@ -228,7 +227,7 @@ export default function App() {
           <div className="services-grid">
             <div className="service-card">
               <div className="service-icon-container">
-                <div className="progress-circle">
+                <div className="progress-circle progress-33">
                   <div className="service-icon">📋</div>
                 </div>
               </div>
@@ -237,7 +236,7 @@ export default function App() {
             </div>
             <div className="service-card">
               <div className="service-icon-container">
-                <div className="progress-circle">
+                <div className="progress-circle progress-66">
                   <div className="service-icon">🔨</div>
                 </div>
               </div>
@@ -246,7 +245,7 @@ export default function App() {
             </div>
             <div className="service-card">
               <div className="service-icon-container">
-                <div className="progress-circle">
+                <div className="progress-circle progress-100">
                   <div className="service-icon">🌿</div>
                 </div>
               </div>
