@@ -8,7 +8,6 @@ export default function App() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const heroImages = [
-    '/attached_assets/hero-new.jpg',
     '/attached_assets/20230706_194116_1753981487979.jpg',
     '/attached_assets/20220617_154904_1753981487978.jpg',
     '/attached_assets/20210306_123121_1753981487974.jpg',
@@ -304,7 +303,6 @@ export default function App() {
                 <img src={category.image} alt={category.title} />
                 <div className="project-overlay">
                   <h3>{category.title}</h3>
-                  <div className="folder-icon">📁</div>
                 </div>
               </div>
             ))}
